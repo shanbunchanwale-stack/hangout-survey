@@ -260,7 +260,7 @@ function summary(){
   $('sum').textContent=text;
 }
 // Instagram can't pre-fill a message, so copy the answers first, then open the DM
-const IG=''; // her Instagram username, without @
+const IG='thekingoflarping'; // her Instagram username, without @
 $('ig').href=IG?'https://ig.me/m/'+IG:'https://www.instagram.com/direct/inbox/';
 $('ig').addEventListener('click',()=>{
   navigator.clipboard?.writeText(text).then(()=>{$('msg').textContent='Copied! Paste it in my DMs.'},()=>{});
