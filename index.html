@@ -57,7 +57,11 @@ a.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;b
 .yn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:18px}
 #no{background:var(--line);color:var(--ink);touch-action:manipulation}
 #no.run{position:fixed;z-index:10;transition:none}
-#cat img{display:block;width:min(100%,260px);height:auto;margin:0 auto 14px;border-radius:20px}
+#cat img{display:block;width:min(88vw,380px);height:auto;margin:0 auto;border-radius:28px;border:6px solid #fff;box-shadow:0 20px 50px rgb(0 0 0/.4);cursor:pointer;animation:catpop .9s cubic-bezier(.2,1.6,.4,1) both,sob .35s ease-in-out .9s 6 alternate}
+.pop>div.catmode{background:none;border:0;padding:0}
+@keyframes catpop{0%{transform:scale(0) rotate(-720deg)}70%{transform:scale(1.25) rotate(12deg)}85%{transform:scale(.92) rotate(-6deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes sob{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(6px)}}
+@media(prefers-reduced-motion:reduce){#cat img{animation:none}}
 #plz{font:700 16px/1.1 Fredoka,sans-serif;color:var(--hi);margin:12px 0 0}
 footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
 </style>
@@ -93,7 +97,9 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
   </section>
 
   <section data-q="note" hidden>
-    <h2>Anything else?</h2>
+    <h2>What time do you have to leave?</h2>
+    <input type="text" id="leave" placeholder="e.g. 8pm">
+    <h2 style="margin-top:24px">Anything else?</h2>
     <textarea id="note" placeholder="Food ideas, things you love or hate..."></textarea>
     <div class="actions"><button type="button" class="ghost" data-back>Back</button><button type="button" id="finish">See my answers</button></div>
   </section>
@@ -122,9 +128,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
     </div>
     <div id="cat" hidden>
       <img src="sad-cat.jpg" alt="A kitten crying big tears" width="480" height="469">
-      <h2>What time do you have to leave?</h2>
-      <input type="text" id="leave" placeholder="e.g. 8pm">
-      <div class="actions" style="justify-content:center"><button type="button" id="leaveNext">Next</button></div>
     </div>
   </div>
 </div>
@@ -169,7 +172,7 @@ function show(){
   for(const o of food)$(o.id).checked=S.food===o.v;
   for(const o of times)$(o.id).checked=S.time===o.v;
   $('pop').hidden=!S.pop;
-  $('ask').hidden=S.cat;$('cat').hidden=!S.cat;
+  $('ask').hidden=S.cat;$('cat').hidden=!S.cat;$('pop').firstElementChild.classList.toggle('catmode',S.cat);
   if(!S.pop)$('no').classList.remove('run');
   sizeButtons();
   if(S.step===n)summary();
@@ -191,7 +194,7 @@ function sizeButtons(){
   no.style.fontSize=Math.max(11,17-n)+'px';no.style.padding=`${Math.max(4,10-n)}px ${Math.max(10,22-n*2)}px`;
   $('plz').hidden=n<3;$('plz').style.fontSize=(18+(n-3)*6)+'px';
 }
-$('yes').addEventListener('click',()=>{S.date='Thu 31 Dec';S.leave='';S.pop=false;go(1)});
+$('yes').addEventListener('click',()=>{S.date='Thu 31 Dec';S.pop=false;go(1)});
 // No runs away. Each try makes Yes bigger; after a few tries there's a small chance to catch it.
 const no=$('no');let ok=false;
 function attempt(){
@@ -215,10 +218,12 @@ no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')ok=attempt()})
 no.addEventListener('pointerdown',()=>{if(!ok)ok=attempt()});
 no.addEventListener('click',()=>{
   if(!ok&&!attempt())return;
-  ok=false;no.classList.remove('run');S.cat=true;show();
+  ok=false;no.classList.remove('run');S.cat=true;show();catT=setTimeout(catDone,3200);
 });
 $('leave').addEventListener('input',e=>{S.leave=e.target.value;save()});
-$('leaveNext').addEventListener('click',()=>{S.pop=false;S.cat=false;go(1)});
+let catT;
+function catDone(){clearTimeout(catT);if(!S.cat)return;S.pop=false;S.cat=false;go(1)}
+$('cat').addEventListener('click',catDone);
 
 pick('places',e=>{S.place=e.target.value;go(1)});
 pick('food',e=>{S.food=e.target.value;go(1)});
@@ -244,6 +249,7 @@ $('copy').addEventListener('click',async()=>{
 function start(d){
   Object.assign(S,d||{});
   $('note').value=S.note;$('leave').value=S.leave||'';
+  if(S.cat){S.cat=false;S.pop=false}
   show();
 }
 const hot=window.claude?.hot;
