@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter hangout plan</title>
+<meta name="claude:search" content="A cute Christmas-themed survey for planning a winter day out with a friend in Hong Kong, shown one question at a time. The visitor picks a date, one quiet festive place, food and a meeting time, then copies or sends the answers by WhatsApp. Pine green and gold, like a holiday RSVP card or quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7ef,#0f2a1d);--card:light-dark(#ffffff,#163826);--ink:light-dark(#2b1a14,#fdf6ea);
+--soft:light-dark(#6b5a4e,#c8d8cc);--hi:light-dark(#c8102e,#ff6b6b);--pine:light-dark(#1e5b3a,#7fd6a2);
+--red:#c8102e;--gold:#e8b931;--line:light-dark(#d9e6dc,#2c5a40);--chip:light-dark(#fdecec,#3a2a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,44px);font-weight:700}
+h2{font-size:clamp(26px,4.5vw,36px);font-weight:600;margin-bottom:8px}
+p{margin:0 0 10px}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:var(--soft);font-weight:800;font-size:15px}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold)}
+section{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--gold);border-radius:26px;padding:24px 18px}
+section[hidden]{display:none}
+.hint{color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.box{display:block;height:100%;border:2px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--bg)}
+.opt input:checked+.box{border-color:var(--hi);background:var(--chip)}
+.opt input:focus-visible+.box{outline:3px solid var(--pine);outline-offset:2px}
+.tick{float:right;opacity:0;color:var(--hi);font-weight:800}
+.opt input:checked+.box .tick{opacity:1}
+.box b{font-family:Fredoka,sans-serif;font-size:20px;font-weight:600;display:block}
+.box small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.box .eat{display:block;margin-top:6px;font-size:14px;color:var(--pine);font-weight:700}
+input[type=text],textarea{width:100%;font:16px Nunito,sans-serif;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:12px}
+input[type=text]:focus,textarea:focus{outline:3px solid var(--hi);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rules span{background:var(--chip);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:700}
+button{font:700 17px Fredoka,sans-serif;min-height:48px;padding:10px 22px;border-radius:99px;border:0;cursor:pointer;background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--soft);padding:10px 4px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a.btn:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:#25a35a;color:#fff;font:700 17px Fredoka,sans-serif;text-decoration:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+#sum{white-space:pre-wrap;background:var(--bg);border:2px dashed var(--hi);border-radius:18px;padding:14px;font-size:15px}
+#msg{min-height:1.4em;color:var(--pine);font-weight:800;margin-top:8px}
+.pop{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:9}
+.pop[hidden]{display:none}
+.pop>div{background:var(--card);border-top:8px solid var(--red);border-radius:26px;padding:26px 20px;max-width:420px;width:100%;text-align:center}
+.yn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:18px}
+#no{background:var(--line);color:var(--ink)}
+#plz{font:700 16px/1.1 Fredoka,sans-serif;color:var(--hi);margin:12px 0 0}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><span id="count"></span><span class="dots" id="dots"></span></div>
+
+  <section data-q="date">
+    <h2>Which day works?</h2>
+    <p class="hint">Pick one.</p>
+    <div class="grid" id="dates"></div>
+  </section>
+
+  <section data-q="place" hidden>
+    <h2>Where should we go?</h2>
+    <p class="hint">Christmas-y but not packed. Pick one.</p>
+    <div class="grid" id="places"></div>
+    <div class="actions"><button type="button" class="ghost" data-back>Back</button></div>
+  </section>
+
+  <section data-q="food" hidden>
+    <h2>What are we eating?</h2>
+    <div class="rules"><span>No Chinese food</span><span>Dinner under HK$200 each</span></div>
+    <div class="grid" id="food"></div>
+    <div class="actions"><button type="button" class="ghost" data-back>Back</button></div>
+  </section>
+
+  <section data-q="time" hidden>
+    <h2>What time should we meet?</h2>
+    <div class="grid" id="times"></div>
+    <div class="actions"><button type="button" class="ghost" data-back>Back</button></div>
+  </section>
+
+  <section data-q="note" hidden>
+    <h2>Anything else?</h2>
+    <textarea id="note" placeholder="Food ideas, things you love or hate..."></textarea>
+    <div class="actions"><button type="button" class="ghost" data-back>Back</button><button type="button" id="finish">See my answers</button></div>
+  </section>
+
+  <section data-q="done" hidden>
+    <h2>Here's your pick</h2>
+    <p class="hint">Send it over and I'll sort out the rest.</p>
+    <div id="sum"></div>
+    <div class="actions">
+      <a class="btn" id="wa" href="https://wa.me/">Send on WhatsApp</a>
+      <button type="button" id="copy">Copy answers</button>
+      <button type="button" class="ghost" data-back>Back</button>
+    </div>
+    <div id="msg"></div>
+  </section>
+
+  <footer>Merry Christmas · see you soon</footer>
+</main>
+
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT">
+  <div>
+    <h2 id="popT">Are you sure? December 31 is colder</h2>
+    <p id="plz" hidden>Please</p>
+    <div class="yn"><button type="button" id="yes">Yes</button><button type="button" id="no">No</button></div>
+  </div>
+</div>
+
+<script>
+{
+// Forecast daily high in °C from the Hong Kong Observatory. null = not out yet (counts as above 12°C).
+const high={d29:null,d30:null};
+const dates=[{id:'d29',v:'Tue 29 Dec'},{id:'d30',v:'Wed 30 Dec'}];
+const places=[
+  {id:'p1',v:'Repulse Bay 淺水灣',s:'See: the big Christmas decorations at The Repulse Bay, the beach and the sunset over the sea.',e:'Do: walk along the sand, take photos at the Christmas tree, grab a drink at The Pulse.'},
+  {id:'p2',v:'Stanley 赤柱',s:'See: Murray House, Blake Pier, the old market and the Christmas lights at Stanley Plaza.',e:'Do: stroll the seaside promenade, shop the market stalls, chill by the water.'},
+  {id:'p3',v:'Discovery Bay 愉景灣',s:'See: the plaza with its Christmas lights, the quiet beach and the sea views from the ferry.',e:'Do: take the ferry from Central, walk the beach, hang out at D’Deck by the pier.'},
+  {id:'p4',v:'Shek O 石澳',s:'See: the colourful village houses, the beach and the rocky headland.',e:'Do: walk out to the little island on the rocks, sit on the beach, explore the village.'},
+  {id:'p5',v:'Sai Kung 西貢',s:'See: the boats in the harbour, the waterfront at sunset and the little old town lanes.',e:'Do: stroll the harbourfront promenade, wander the old town, grab snacks and sit by the sea.'},
+  {id:'p6',v:'West Kowloon Art Park',s:'See: the harbour and skyline at sunset and the lights at night.',e:'Do: sit on the big lawn by the water, walk the waterfront promenade, look around Elements mall.'}
+];
+const food=[
+  {id:'f1',v:'Pizza Hut cheese thing',s:'The super stretchy cheese one. Must film the cheese pull.'},
+  {id:'f2',v:'Sushi',s:'Conveyor sushi.'},
+  {id:'f3',v:'Both!',s:'Pizza for lunch, sushi for dinner (or the other way).'},
+  {id:'f4',v:'Somewhere near where we go',s:'Still no Chinese food and under HK$200 each.'}
+];
+const times=[{id:'t1',v:'11am'},{id:'t2',v:'12pm'},{id:'t3',v:'1pm'}];
+const $=i=>document.getElementById(i);
+const card=(o,type,name)=>`<label class="opt"><input type="${type}" name="${name}" id="${o.id}" value="${o.v}"><span class="box"><span class="tick">✓</span><b>${o.v}</b>${o.s?`<small>${o.s}</small>`:''}${o.e?`<span class="eat">${o.e}</span>`:''}</span></label>`;
+$('dates').innerHTML=dates.map(o=>card(o,'radio','date')).join('');
+$('places').innerHTML=places.map(o=>card(o,'radio','place')).join('');
+$('food').innerHTML=food.map(o=>card(o,'radio','food')).join('');
+$('times').innerHTML=times.map(o=>card(o,'radio','time')).join('');
+
+const secs=[...document.querySelectorAll('section')];
+const S={step:0,date:'',place:'',food:'',time:'',note:'',no:0,pop:false};
+
+function show(){
+  secs.forEach((s,i)=>s.hidden=i!==S.step);
+  const n=secs.length-1;
+  $('count').textContent=S.step<n?`Question ${S.step+1} of ${n}`:'All done';
+  $('dots').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<=S.step?'on':''}"></i>`).join('');
+  for(const o of dates)$(o.id).checked=S.date===o.v;
+  for(const o of places)$(o.id).checked=S.place===o.v;
+  for(const o of food)$(o.id).checked=S.food===o.v;
+  for(const o of times)$(o.id).checked=S.time===o.v;
+  $('pop').hidden=!S.pop;
+  sizeButtons();
+  if(S.step===n)summary();
+  save();
+}
+function go(d){S.step=Math.max(0,Math.min(secs.length-1,S.step+d));show();scrollTo(0,0)}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+
+// Date: pick one; if its high is above 12°C, ask about 31 Dec
+const pick=(id,fn)=>$(id).addEventListener('click',e=>{if(e.target.matches('input'))fn(e)});
+pick('dates',e=>{
+  S.date=e.target.value;
+  const h=high[e.target.id];
+  if(h==null||h>12){S.no=0;S.pop=true;show()}else go(1);
+});
+function sizeButtons(){
+  const yes=$('yes'),no=$('no'),n=S.no;
+  yes.style.fontSize=(17+n*4)+'px';yes.style.padding=`${10+n*2}px ${22+n*5}px`;
+  no.style.fontSize=Math.max(11,17-n)+'px';no.style.padding=`${Math.max(4,10-n)}px ${Math.max(10,22-n*2)}px`;
+  no.textContent=n>=10?'Yes':'No';
+  $('plz').hidden=n<3;$('plz').style.fontSize=(18+(n-3)*6)+'px';
+}
+$('yes').addEventListener('click',()=>{S.date='Thu 31 Dec';S.pop=false;go(1)});
+$('no').addEventListener('click',()=>{
+  if(S.no>=10){$('yes').click();return}
+  S.no++;show();
+});
+
+pick('places',e=>{S.place=e.target.value;go(1)});
+pick('food',e=>{S.food=e.target.value;go(1)});
+pick('times',e=>{S.time=e.target.value;go(1)});
+$('note').addEventListener('input',e=>{S.note=e.target.value;save()});
+$('finish').addEventListener('click',()=>go(1));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>go(-1)));
+
+let text='';
+function summary(){
+  text=`Winter hangout answers from your bro\n\n`+
+  `Day: ${S.date||'any'}\nPlace: ${S.place||'you choose'}\nFood: ${S.food||'don’t mind'}\nMeet at: ${S.time||'whenever'}\n`+
+  (S.note.trim()?`Note: ${S.note.trim()}\n`:'');
+  $('sum').textContent=text;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+}
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(text);$('msg').textContent='Copied! Paste it in our chat.'}
+  catch{$('msg').textContent='Couldn’t copy automatically. Select the text above and copy it.'}
+});
+
+function start(d){
+  Object.assign(S,d||{});
+  $('note').value=S.note;
+  show();
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
