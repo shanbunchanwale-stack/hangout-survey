@@ -47,7 +47,7 @@ button{font:700 17px Fredoka,sans-serif;min-height:48px;padding:10px 22px;border
 button.ghost{background:transparent;color:var(--soft);padding:10px 4px}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,a.btn:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
-a.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:#25a35a;color:#fff;font:700 17px Fredoka,sans-serif;text-decoration:none}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:99px;background:linear-gradient(45deg,#f9a33a,#e1306c 50%,#833ab4);color:#fff;font:700 17px Fredoka,sans-serif;text-decoration:none}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
 #sum{white-space:pre-wrap;background:var(--bg);border:2px dashed var(--hi);border-radius:18px;padding:14px;font-size:15px}
 #msg{min-height:1.4em;color:var(--pine);font-weight:800;margin-top:8px}
@@ -114,10 +114,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;margin-top:30px}
 
   <section data-q="done" hidden>
     <h2>Here's your pick</h2>
-    <p class="hint">Send it over and I'll sort out the rest.</p>
+    <p class="hint">Tap the button, then paste it in my Instagram DMs.</p>
     <div id="sum"></div>
     <div class="actions">
-      <a class="btn" id="wa" href="https://wa.me/">Send on WhatsApp</a>
+      <a class="btn" id="ig" href="https://ig.me/m/">Copy &amp; open Instagram</a>
       <button type="button" id="copy">Copy answers</button>
       <button type="button" class="ghost" data-back>Back</button>
     </div>
@@ -258,8 +258,13 @@ function summary(){
   (S.leave.trim()?`Has to leave by: ${S.leave.trim()}\n`:'')+
   (S.note.trim()?`Note: ${S.note.trim()}\n`:'');
   $('sum').textContent=text;
-  $('wa').href='https://wa.me/?text='+encodeURIComponent(text);
 }
+// Instagram can't pre-fill a message, so copy the answers first, then open the DM
+const IG=''; // her Instagram username, without @
+$('ig').href=IG?'https://ig.me/m/'+IG:'https://www.instagram.com/direct/inbox/';
+$('ig').addEventListener('click',()=>{
+  navigator.clipboard?.writeText(text).then(()=>{$('msg').textContent='Copied! Paste it in my DMs.'},()=>{});
+});
 $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(text);$('msg').textContent='Copied! Paste it in our chat.'}
   catch{$('msg').textContent='Couldn’t copy automatically. Select the text above and copy it.'}
